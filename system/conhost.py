@@ -38,11 +38,12 @@ from bin import run_bit
 from guess_the_number import run_and_debug
 from port import check_ports
 from ddos_simu import ddos_start
-from connect import connect_to_net
+from net.connect import connect_to_net
 from recognizeFileType import recognizeFileType
 from file_work import (create_file, delete_file, move_file, write,
-                       miniedit, mkdir, rename, zip_file, unzip_file,
-                       copy, search, find, merge, count)
+                       miniedit, mkdir, rename,
+                       copy, search, find, merge, count, replace)
+from zip import zip_file, unzip_file, zip_read, zip_add
 from user import User
 from cesar import *
 from QJRtools.QJRassembly_lite import *
@@ -72,6 +73,7 @@ from QJRtools.QJRmake import *
 from QJRtools.QJRrun import QJRexc
 
 from dashboard import dashboard
+from binf import read_bin, write_raw_binary
 
 #
 class QJRsphere_Init_Err:
@@ -96,7 +98,7 @@ from QJRtools.QJRdebug import *
 from hostname import return_hostname, change_hostname
 import tree
 import fileTagging
-from argUtils import detect_2_args_with_scopes, detect_1_arg_with_scopes
+from argUtils import detect_2_args_with_scopes, detect_1_arg_with_scopes, detect_all_args
 
 from uptime import get_date
 
@@ -114,14 +116,20 @@ with open(db_helpfile, "r") as file:
     mode__ = file.read()
     if mode__ == "True":
         commands = [" - ⚙️BASIC INTERACT WITH SYSTEM: ",
-                    ["help", "exit", "quit", "bin", "version", "restart", "return", "# <-- comment (ignores input)"],
+                    ["help", "exit", "quit", "version", "restart", "return", "# <-- comment (ignores input)"],
                     " - ⏰ DATE AND TIME: ",
                     ["month", "date", "time", "daypart", "week", "days"],
                     " - 📁 WORK WITH FILES:", [
                         "cd", "ls", "pwd", "create", "delete", "read", "write", "echo", "info",
                         "mkdir", "rename", "clear", "miniedit", "base64-encode", "base64-decode", "cesar-encode",
-                        "cesar-decode", "unzip", "zip", "copy", "move", "search", "tree", "merge", "count"
+                        "cesar-decode", "copy", "move", "search", "tree", "merge", "count", "replace",
                         "index", "qjrtemp", "tag"],
+                    "- 🗜️ WORK WITH ZIP-ARCHIVES:", [
+                        "zip", "unzip", "readzip", "zipadd"
+                    ],
+                    " - 📟 WORK WITH BINARIES:", [
+                        "bin", "readbin", "writebin"
+                    ],
                     " - 💻 WORK WITH UTILS AND APPS:",
                     ["run", "calc", "scal", "calendar", "cal-config", "randomizer", "encryptor", "dt-format", "cycle",
                      "timeclock", "howmanydays", "howmuchtimepassed", "hash"],
@@ -153,7 +161,7 @@ with open(db_helpfile, "r") as file:
                     ["debug", "log", "exec", "console", "break"],
                     " - 🔢 MATH: ",
                     ["abs", "round", "cos", "sin", "tan", "log", "exp", "sqrt", "factorial"],
-                    " - 🔨 Q-J-R INTERPRETERS:",
+                    " - 🔨 Q-J-R INTERPRETERS & COMPILERS:",
                     ["qjrasm_lite", "qjras", "qjrcc", "qjrld", "qjrmake"],
                     " - 📦 PACKAGE MANAGER: ",
                     ["qjrpkg"],
@@ -164,18 +172,22 @@ with open(db_helpfile, "r") as file:
                     ["qjrbackup", "qjrsphere"],
                     " - 🔨APPS: ",
                     ["📟 console", "🛠️ apps", "⏰ clock", "📊 sysmon", "dashboard"],
-                    "Total commands: one hundred twenty nine (129)",
+                    "Total commands: one hundred thirty four (134)",
                     "Any other command will be executed in a system shell"]
 
     else:
         commands = [[" - ⚙️BASIC INTERACT WITH SYSTEM -> ",
-                     "help", "exit", "quit", "bin", "version", "restart", "return", "#"],
+                     "help", "exit", "quit", "version", "restart", "return", "#"],
                     [" - ⏰ DATE AND TIME             -> ",
                      "month", "date", "time", "daypart", "week", "days"],
                     [" - 📁 WORK WITH FILES           -> ",
                      "cd", "ls", "pwd", "create", "delete", "read", "write", "echo", "info",
-                     "mkdir", "rename", "clear", "miniedit", "base64-encode", "base64-decode", "unzip", "zip", "copy",
-                     "move", "search", "tree", "merge", "count", "index", "qjrtemp", "tag"],
+                     "mkdir", "rename", "clear", "miniedit", "base64-encode", "base64-decode", "copy",
+                     "move", "search", "tree", "merge", "count", "replace", "index", "qjrtemp", "tag"],
+                    ["- 🗜️ WORK WITH ZIP-ARCHIVES     -> ",
+                     "zip", "unzip", "readzip", "zipadd"],
+                    ["- 📟 WORK WITH BINARIES -> ",
+                     "bin", "readbin", "writebin"],
                     [" - 💻 WORK WITH UTILS AND APPS  -> ",
                      "run", "calc", "scal", "calendar", "cal-config", "randomizer", "encryptor", "dt-format", "cycle",
                      "timeclock", "howmanydays", "howmuchtimepassed"],
@@ -198,13 +210,13 @@ with open(db_helpfile, "r") as file:
                     [" - 🔧 DEVELOPER COMMANDS        -> ", "debug", "log", "exec", "console", "break"],
                     [" - 🔢 MATH                      -> ", "abs", "round", "cos", "sin", "tan", "log", "exp", "sqrt",
                      "factorial"],
-                    [" - 🔨 Q-J-R INTERPRETERS        -> ", "qjrasm"],
+                    [" - 🔨 Q-J-R INTERPRETERS & COMPILERS -> ", "qjrasm", "qjras", "qjrcc", "qjrmake"],
                     [" - 📦 PACKAGE MANAGER           -> ", "qjrpkg"],
                     [" - 👤 USER CONTROL (admin-only) -> ", "user", "useradd", "deluser", "userlist", "passwd", "homelist", "changehome"],
                     [" - 🔗 Universal System Link     -> ", "(will be soon)"],
                     [" - 🚀 GLOBAL Q-J-R ECOSYSTEM    -> ", "qjrbackup", "qjrsphere"],
                     [" - 🔨APPS                       -> ", "📟 console", "🛠️ apps", "⏰ clock", "📊 sysmon", "dashboard"],
-                    "Total commands: one hundred twenty nine (129)",
+                    "Total commands: one hundred thirty four (134)",
                     "Any other command will be executed in a system shell"]
 
 
@@ -281,9 +293,9 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 """
 
 # config
-qjr_ver = "6.10.3"
-ver = f"Q-J-R {qjr_ver} | Version code: 6.10.3-release"
-version = f"Q-J-R System {qjr_ver} - Released: 2026-10-13 | Copyright (c) 2019-2026 Q-J-R System Development - QJR TRUST 1.0 License"
+qjr_ver = "6.11.1"
+ver = f"Q-J-R {qjr_ver} | Version code: 6.11.1-release"
+version = f"Q-J-R System {qjr_ver} - Released: 2026-11-28 | Copyright (c) 2019-2026 Q-J-R System Development - QJR TRUST 1.0 License"
 apps = ["🛠️ apps", "📟 console", "⏰ clock", "📊 sysmon"]
 arch_lower = platform.machine().lower()
 
@@ -702,7 +714,7 @@ hostname                       -- see your hostname
         elif conhost == "ip":
             hostname = socket.gethostname()
             ip_address = socket.gethostbyname(hostname)
-            print(f"Hostname: {hostname}")
+            print(f"Device OS Hostname: {hostname}")
             print(f"IP Address: {ip_address}")
 
         elif conhost == "net-info":
@@ -710,7 +722,7 @@ hostname                       -- see your hostname
             print(f"Processor: {platform.processor()}")
             hostname = socket.gethostname()
             ip_address = socket.gethostbyname(hostname)
-            print(f"Hostname: {hostname}")
+            print(f"Device OS Hostname: {hostname}")
             print(f"IP Address: {ip_address}")
 
         elif conhost.startswith("ping "):
@@ -852,13 +864,16 @@ hostname                       -- see your hostname
         elif conhost.startswith("miniedit "): miniedit(conhost[9:].strip(), user_db, username)
         elif conhost.startswith("mkdir "): mkdir(conhost[6:].strip(), user_db, username)
         elif conhost.startswith("rename "): rename(detect_2_args_with_scopes(conhost), user_db, username, globals.home)
-        elif conhost.startswith("zip "): zip_file(detect_2_args_with_scopes(conhost), user_db, username)
+        elif conhost.startswith("zip "): zip_file(conhost[4:].strip(), user_db, username)
         elif conhost.startswith("unzip "): unzip_file(conhost[6:].strip(), user_db, username)
         elif conhost.startswith("copy "): copy(detect_2_args_with_scopes(conhost), user_db, username)
         elif conhost.startswith("merge "): merge(detect_2_args_with_scopes(conhost)[0], detect_2_args_with_scopes(conhost)[1], user_db, username)
         elif conhost.startswith("count "): count(conhost[6:].strip())
         elif conhost.startswith("search "): search(conhost)
         elif conhost.startswith("find "): find(conhost)
+        elif conhost.startswith("replace "): replace(detect_all_args(conhost)[1], detect_all_args(conhost)[2], detect_all_args(conhost)[3], user_db,username)
+        elif conhost.startswith("readzip "): zip_read(conhost[8:].strip())
+        elif conhost.startswith("zipadd "): zip_add(detect_all_args(conhost)[1], detect_all_args(conhost)[2:], user_db, username)
 
         # OTHER
 
@@ -890,9 +905,12 @@ hostname                       -- see your hostname
 
                     elif args.startswith("copy"): copy(detect_2_args_with_scopes(args), user_db, username)
                     elif args.startswith("merge "): merge(detect_2_args_with_scopes(conhost)[0], detect_2_args_with_scopes(conhost)[1], user_db, "admin")
+                    elif args.startswith("replace "): replace(detect_all_args(args)[1], detect_all_args(args)[2], detect_all_args(args)[3], user_db, "admin")
 
                     elif args.startswith("zip "): zip_file(args, user_db, "admin")
                     elif args.startswith("unzip "): unzip_file(args, user_db, "admin")
+                    elif args.startswith("zipadd "): zip_add(args, user_db, "admin")
+
 
                     else: print(f"\033[31msudo: Sudo uses a mini subsystem that doesn't support such command -> {args}\033[0m")
 
@@ -1320,6 +1338,8 @@ Advanced Logging System:
                     cpu = "x64 (64-bit) CPU"
                 elif arch_lower.endswith("86"):
                     cpu = "x86 (32-bit) CPU"
+                elif arch_lower.endswith("32"):
+                    cpu = "32-bit x86 CPU"
                 else:
                     cpu = "x86 / x64 CPU"
 
@@ -1915,12 +1935,30 @@ QJRbackup search <path>       -- search for a Backup
                 print(f"{itera} | {elem}")
             print(f"\nTotal -> {len(history)}")
 
-
         # Dashboard
 
         elif conhost == "dashboard":
             dashboard()
 
+        # Work with Binary
+
+        # Read the binary from a file
+        elif conhost.startswith("readbin "):
+            filename = conhost[8:].strip()
+            read_bin(filename)
+
+        # Write the binary
+        elif conhost.startswith("writebin "):
+            filename = detect_1_arg_with_scopes(conhost[8:].strip())
+            binary = conhost[len(filename)+8+4:].strip()
+
+            # print(f"Filename -> {filename}")
+            # print(f"Binary -> {binary}")
+
+            if len(binary) == 0:
+                binary = input("Enter your binary -> ")
+
+            write_raw_binary(filename, binary)
 
         # SYS END
         elif conhost == "return":
@@ -2066,39 +2104,67 @@ try:
         passcode = input("\033[94m 🔐 Enter your password > \033[0m")
         # passcode = getpass.getpass("\033[94m 🔐 Enter your password > \033[0m")
 
-        try:
-            stored_password = user_db[username]["password"]
-
-            password_hash = stored_password.split(">")[0]
-            password_hmac = stored_password.split(">")[1]
-
-        except KeyError:
-            print("\033[31m ❌ USERNAME / PASSWORD IS NOT VALID!!!\033[0m")
-            write_log(f"[{datetime.now()}] Trying to log in as {username} -> Wrong password. Try: {tries}")
-            sleep(2)
-
-        except IndexError:
-            if user_db[username]["permission"] == 0:
-                pass
-
-            else:
-                print("Something is gone wrong! Index Error!")
+        # --------- AUTH ---------
 
         for banned_usr in globals.banned:
             if username == banned_usr:
                 ut_2 = int(datetime.now().timestamp()) + 120
+
                 with open(os.path.join(f"{globals.home}", "db", "auth.qjr"), "w") as file:
                     file.write(encrypt_ban_time(ut_2))
+
                 print("\033[31m❌ System access has been banned because of compromised user data!!!\033[0m")
                 exit()
 
+        try:
+            stored_password = user_db[username]["password"]
+
+            # password_hash = stored_password.split(">")[0]
+            # password_hmac = stored_password.split(">")[1]
+
+            if not isinstance(stored_password, str):
+                print(f"\033[91mInvalid authentication record!\033[0m")
+                continue
+
+            # SHA-512 hexadecimal digest must contain 128 chars
+
+            if len(stored_password) != 128 or not all(char in "01234568789abcdefABCDEF" for char in stored_password):
+                print(f"\033[91mInvalid authentication record! Wrong password hash!\033[0m")
+                write_log(f"[{datetime.now()}] Invalid password hash for user -> {username}")
+                continue
+
+            password_hash = stored_password
+
+            # password_parts = stored_password.split(">")
+
+            # if len(password_parts) == 2:
+            #     password_hash, password_hmac = password_parts
+            #
+            # elif len(password_parts) == 1 and user_db[username]["permission"] == 0:
+            #     password_hash = password_parts[0]
+            #     password_hmac = None
+            #
+            # else:
+            #     print("\033[91mInvalid authentication record!\033[0m")
+            #     continue
+
+        except (KeyError, TypeError):
+            print("\033[31m ❌ USERNAME / PASSWORD IS NOT VALID!!!\033[0m")
+            # write_log(f"[{datetime.now()}] Trying to log in as {username} -> Wrong password. Try: {tries}")
+            write_log(f"[{datetime.now()}] Invalid authentication record for user -> {username}")
+            sleep(2)
+            continue
 
 
+        # password verification
         # if username in user_db and user_db[username]["password"] == hash_password(passcode):
-        if username in user_db and password_hash == hash_password(passcode):
+        # if username in user_db and password_hash == hash_password(passcode):
+        if password_hash == hash_password(passcode):
             globals.set_hostname(return_hostname(globals.home))
+
             write_log(f"[{datetime.now()}] Successfully logged in as {username}!")
             QJRdebug.debug_msg(f"Successfully logged in as {username}!")
+
             pn()
             print(f"--------------------- \n Welcome, {username}!!! \n---------------------")
             pn()
@@ -2159,19 +2225,19 @@ try:
 
                 QJRsphere_var = QJRsphere_Init_Err()
 
-            sphere_path = os.path.join(
-                globals.home,
-                "..",
-                "sphere",
-                f"sphere_{username}.qjr"
-            )
+            else:
+                sphere_path = os.path.join(
+                    globals.home,
+                    "..",
+                    "sphere",
+                    f"sphere_{username}.qjr"
+                )
 
-            QJRsphere_var = Sphere(".", sphere_path)
+                QJRsphere_var = Sphere(".", sphere_path)
             # print("QJRsphere set up successfully!")
             # save_verification(get_sphere_path())
 
             # from QJRtools.QJRsphereCompareHashes
-
 
             console()
             break

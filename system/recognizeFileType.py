@@ -218,7 +218,7 @@ def recognizeFileType(fileDetailed, FileTag=None):
         print(f"{prefix} 🌠 {fileDetailed:<32} {f_tag:<2} - {fileSize:<12} - 🌠 PNG-Image")
     elif fileDetailed.endswith(".heic"):
         print(f"{prefix} 📸 {fileDetailed:<32} {f_tag:<2} - {fileSize:<12} - 🌠 Heic / HEIF-Image")
-    elif fileDetailed.endswith(".jpg"):
+    elif fileDetailed.lower().endswith(".jpg"):
         print(f"{prefix} 🌠 {fileDetailed:<32} {f_tag:<2} - {fileSize:<12} - 🌠 JPG-Image")
     elif fileDetailed.endswith(".jpeg"):
         print(f"{prefix} 🌠 {fileDetailed:<32} {f_tag:<2} - {fileSize:<12} - 🌠 JPEG-Image")

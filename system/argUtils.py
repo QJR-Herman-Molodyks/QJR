@@ -1,6 +1,57 @@
 
 from QJRtools.QJRboolUtils import switch
 
+def detect_all_args(conhost: str):
+    args = []
+    current_arg = []
+
+    quoted_arg = False
+    arg_started = False
+    in_quotes = False
+
+    def convert_arg(value: str, quoted: bool):
+        if quoted:
+            return value
+
+        try:
+            return int(value)
+        except ValueError:
+            pass
+
+        try:
+            return float(value)
+        except ValueError:
+            pass
+
+        return value
+
+    for c in conhost:
+        if c == '"':
+            in_quotes = not in_quotes
+            arg_started = True
+            quoted_arg = True
+
+        elif c.isspace() and not in_quotes:
+            if arg_started:
+                args.append(convert_arg("".join(current_arg), quoted_arg))
+
+                current_arg = []
+                arg_started = False
+                quoted_arg = False
+
+        else:
+            current_arg.append(c)
+            arg_started = True
+
+    if in_quotes:
+        print("\033[33mQuote wasn't closed!\033[0m")
+
+    if arg_started:
+        args.append(convert_arg("".join(current_arg), quoted_arg))
+
+    return args
+
+
 def detect_2_args_with_scopes(conhost: str):
     for c in conhost:
         if c == " ":
@@ -41,7 +92,8 @@ def detect_1_arg_with_scopes(conhost: str):
 
 
 # testing
-#
-# if __name__ == "__main__":
-#     print(detect_2_args_with_scopes('move "something" "something"'))
-#     print(detect_1_arg_with_scopes('move "something _" "something"'))
+
+if __name__ == "__main__":
+    # print(detect_2_args_with_scopes('move "something" "something"'))
+    # print(detect_1_arg_with_scopes('move "something _" "something"'))
+    print(detect_all_args('replace "file.txt" "A" "B" 3.14 5 "6"'))

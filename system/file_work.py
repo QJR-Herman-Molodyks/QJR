@@ -336,3 +336,24 @@ def count(filename):
 
     except Exception as err:
         print(f"\033[31mError counting file data -> {err}\033[0m")
+
+#
+def replace(filename, term, to_what, user_db, username):
+    if not check_permission(user_db, username):
+        print("\033[31mPermission denied. Guests can't modify or replace content in files!\033[0m")
+    else:
+        try:
+            with open(filename, 'r') as file:
+                content = file.read()
+            if term in content:
+                content = content.replace(term, to_what)
+            else:
+                print(f"\033[93mReplace -> Can't find a term to replace!\033[0m")
+
+            with open(filename, 'w') as file:
+                file.write(content)
+
+            print(f"\033[32mReplaced '{term}' to '{to_what}' in '{filename}' successfully!!!\033[0m")
+
+        except FileNotFoundError:
+            print("\033[31mReplace -> No such file or directory!\033[0m")

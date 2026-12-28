@@ -66,6 +66,10 @@ To run QJR System you need Python 3.7 or higher.
 
 #### Release notes:
 
+## 6.11.1 (2026-12-28)
+
+- 🔧 **Logon** - Fixed bugs with user logging on and DB hash, HMAC checking
+
 ## 6.11.0 (2026-11-01)
 
 - ↙️ **Replace** - Added feature to replace some text in file to another (usage: replace "<filename>" "<text>" "<change_to>")

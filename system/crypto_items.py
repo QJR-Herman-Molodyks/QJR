@@ -325,17 +325,30 @@ def sign_user_field(username: str, value: str) -> str:
 
 def verify_user_field(username: str, signed_value: str) -> tuple[bool, str]:
     try:
-        value, signature = signed_value.rsplit(">", 1)
-
+        # value, signature = signed_value.rsplit(">", 1)
+        value = signed_value
         user_key = generate_user_key(username)
+        verified = False
 
-        expected = hmac.new(
-            user_key.encode(),
-            value.encode(),
-            hashlib.sha512
-        ).hexdigest()
+        # user_key = generate_user_key(username)
 
-        if not hmac.compare_digest(signature, expected):
+        while ">" in value:
+            field_value, signature = value.rsplit(">", 1)
+
+            expected = hmac.new(
+                user_key.encode(),
+                field_value.encode(),
+                hashlib.sha512
+            ).hexdigest()
+
+            if not hmac.compare_digest(signature, expected):
+                globals.set_banned(username)
+                return False, ""
+
+            value = field_value
+            verified = True
+
+        if not verified:
             globals.set_banned(username)
             return False, ""
 
