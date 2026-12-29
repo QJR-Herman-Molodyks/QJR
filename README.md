@@ -1,5 +1,5 @@
 # Q-J-R
-Official Q-J-R Open-Source Free Software repository
+Official Q-J-R Free Software repository
 
 ## Q-J-R System Integrated Operating Shell (IOSH) is fully Free and Open-Source Cross-Platform Software that gives you the same workflow and productive Console (Command Line) functionality on different OSes. It includes custom File-Work Utilities, Compilers, Linkers, UNIX Toolchain Tools, User Hierarchy, File System, Execution Formats, Full Q-J-R Intergration, Security Features and OS integration. It works with "zero-dependencies" technology: "Run & Use".
 
@@ -20,15 +20,15 @@ Official Q-J-R Open-Source Free Software repository
 - ✔️ Add 'log list' command to get log list from {home}/db/logs (only logs) (we've made even MORE ADVANCED this command, btw) ✅ done
 - 🔧 Add QJRdebug: get_time(), rec_log(), debug_msg(), runtime_note(), debug_warning(), debug_log(), get_data() ✅ done
 - ⚙️ Integrate QJRsphere ✅ done
-- Update QJRas, QJRcc, QJRld and QJRmake
-- Add real Binary working features (.qjrbin, .bin, etc.)
-- Update .qjrexc, .qjrelf
-- Add new command list look ('help' command)
-- Add features for a conhost configuration.
-
-### Repository global update with Q-J-R System v6.10.0
-
-Repository Sources and Files will be completely updated and changed. It's going to be a Q-J-R System v6.10 File System.
+- 🔩 Update QJRas, QJRcc, QJRld and QJRmake
+- 📟 Add real Binary working features (.qjrbin, .bin, etc.)
+- 🔄 Update .qjrexc, .qjrelf
+- 📋 Add new command list look ('help' command)
+- 🔧 Add features for a conhost configuration.
+- 🐧 Add Linux subsystem for Q-J-R
+- ⬇️ Integrate QJRligvo
+- ⚙️ Add own user configuration system
+- 🔐 Add file locking feature
 
 #### Releases:
   
