@@ -42,7 +42,7 @@ Official Q-J-R Free Software repository
 ----------------------------------------------------------------------------
 | Latest | Stable | Last supported | Modified and remastered |
 |--------|--------|----------------|-------------------------|
-| 6.11.0 | 6.11.0 |     1.0.0      |         1.5.2           |  
+| 6.12.0 | 6.12.0 |     1.0.0      |         1.5.2           |  
 
 
 To run QJR System you need Python 3.7 or higher.
@@ -65,6 +65,12 @@ To run QJR System you need Python 3.7 or higher.
 15. Windows (died, last release: 5.11.2 (2025-11))
 
 #### Release notes:
+
+## 6.12.0 (2026-12-31)
+
+- 🔧 **Help View Bugfix** - Fixed bugs with help view
+- 🛠️ **Help View Logic Optimization** - Optimized help view logic
+- 🔄 **Updates for Help View Settings** - Updated Help view setting (fixed problems for proper work)
 
 ## 6.11.1 (2026-12-28)
 
