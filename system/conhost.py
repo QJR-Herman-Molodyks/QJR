@@ -112,113 +112,233 @@ def goto(row, column):
 # global QJRsphere_var
 # QJRsphere_var = QJRsphere_Init_Err()
 
+
+command_db = {
+    0: {
+        "name": " - ⚙️BASIC INTERACTION WITH SYSTEM -> ",
+        "commands": ["help", "exit", "quit", "version", "restart", "return", "#"]
+    },
+    1: {
+        "name": "  - ⏰ DATE AND TIME               -> ",
+        "commands": ["month", "date", "time", "daypart", "week", "days"]
+    },
+    3: {
+        "name": "  - 📁 WORK WITH FILES             -> ",
+        "commands": ["cd", "ls", "pwd", "create", "delete", "read", "write", "echo", "info",
+                     "mkdir", "rename", "clear", "miniedit", "base64-encode", "base64-decode", "copy",
+                     "move", "search", "tree", "merge", "count", "replace", "index", "qjrtemp", "tag"]
+    },
+    4: {
+        "name": "  - 🗜️ WORK WITH ZIP-ARCHIVES      -> ",
+        "commands": ["zip", "unzip", "readzip", "zipadd"]
+    },
+    5: {
+        "name": "  - 📟 WORK WITH BINARIES          -> ",
+        "commands": ["bin", "readbin", "writebin"]
+    },
+    6: {
+        "name": "  - 💻 WORK WITH UTILS AND APPS    -> ",
+        "commands": ["run", "calc", "scal", "calendar", "cal-config", "randomizer", "encryptor", "dt-format", "cycle",
+                     "timeclock", "howmanydays", "howmuchtimepassed"]
+    },
+    7: {
+        "name": "  - ⚙️INTERACT WITH SYSTEM        -> ",
+        "commands": ["arch", "update", "update-external-system", "break", "echo", "dir", "delay", "history"]
+    },
+    8: {
+        "name": "  - 🌏 INTERNET COMMANDS          -> ",
+        "commands": ["NOTE: Internet command may require an Internet connection!", "ip", "hostname", "net-info",
+                     "curl", "ping", "download", "netinfo", "port", "connect"]
+    },
+    9: {
+        "name": "  - 🎮 GAMES                      -> ",
+        "commands": ["guess_the_number"]
+    },
+    10: {
+        "name": "  - ⚙️ SETTINGS                   -> ",
+        "commands": ["cmd_help_view", "cmd_ls_view", "settings"]
+    },
+    11: {
+        "name": "  - 🖥️ UNIX DEV TOOLCHAIN APPS:   -> ",
+        "commands": ["python3", "git", "sqlite3"]
+    },
+    12: {
+        "name": "  - 🕹️3D VIRTUALISATION MODEL    -> ",
+        "commands": ["cube", "cube-2", "cube-transparent", "cube-2-transparent",
+                     "triangle", "pyramid", "cup_1", "cup_2"]
+    },
+    13: {
+        "name": "  - 🕹2D VISUALISATION MODEL     -> ",
+        "commands": ["square", "teapot"]
+    },
+    14: {
+        "name": "  - 📍 UNIX COMMANDS             -> ",
+        "commands": ["uname", "neofetch"]
+    },
+    15: {
+        "name": "  - ⭐️ SPECIAL                   -> ",
+        "commands": ["library"]
+    },
+    16: {
+        "name": "  - 🔳 SIMULATION                -> ",
+        "commands": ["ddos", "unix"]
+    },
+    17: {
+        "name": "  - 💻 DEVICE COMMANDS           -> ",
+        "commands": ["battery", "sensors", "devices / dev / dsk / disk"]
+    },
+    18: {
+        "name": "  - 🔧 DEVELOPER COMMANDS        -> ",
+        "commands": ["debug", "log", "exec", "console", "break"]
+    },
+    19: {
+        "name": "  - 🔢 MATH                      -> ",
+        "commands": ["abs", "round", "cos", "sin", "tan", "log", "exp", "sqrt",
+                     "factorial"]
+    },
+    20: {
+        "name": "  - 🔨 Q-J-R INTERPRETERS & COMPILERS -> ",
+        "commands": ["qjrasm", "qjras", "qjrcc", "qjrmake"]
+    },
+    21: {
+        "name": "  - 📦 PACKAGE MANAGER           -> ",
+        "commands": ["qjrpkg"]
+    },
+    22: {
+        "name": "  - 👤 USER CONTROL (some are admin-only)  -> ",
+        "commands": ["user", "useradd", "deluser", "userlist", "passwd", "homelist", "changehome"]
+    },
+    23: {
+        "name": "  - 🔗 Universal System Link     -> ",
+        "commands": ["(will be soon)"]
+    },
+    24: {
+        "name": "  - 🚀 GLOBAL Q-J-R ECOSYSTEM    -> ",
+        "commands": ["qjrbackup", "qjrsphere"]
+    },
+    25: {
+        "name": "  - 🔨APPS                       -> ",
+        "commands": ["📟 console", "🛠️ apps", "⏰ clock", "📈 sysmon", "📊 dashboard"]
+    },
+
+    "total_amount": "one hundred thirty four (134)",
+    "any_other": "Any other command will be executed in a system shell!"
+}
+
 with open(db_helpfile, "r") as file:
     mode__ = file.read()
     if mode__ == "True":
-        commands = [" - ⚙️BASIC INTERACT WITH SYSTEM: ",
-                    ["help", "exit", "quit", "version", "restart", "return", "# <-- comment (ignores input)"],
-                    " - ⏰ DATE AND TIME: ",
-                    ["month", "date", "time", "daypart", "week", "days"],
-                    " - 📁 WORK WITH FILES:", [
-                        "cd", "ls", "pwd", "create", "delete", "read", "write", "echo", "info",
-                        "mkdir", "rename", "clear", "miniedit", "base64-encode", "base64-decode", "cesar-encode",
-                        "cesar-decode", "copy", "move", "search", "tree", "merge", "count", "replace",
-                        "index", "qjrtemp", "tag"],
-                    "- 🗜️ WORK WITH ZIP-ARCHIVES:", [
-                        "zip", "unzip", "readzip", "zipadd"
-                    ],
-                    " - 📟 WORK WITH BINARIES:", [
-                        "bin", "readbin", "writebin"
-                    ],
-                    " - 💻 WORK WITH UTILS AND APPS:",
-                    ["run", "calc", "scal", "calendar", "cal-config", "randomizer", "encryptor", "dt-format", "cycle",
-                     "timeclock", "howmanydays", "howmuchtimepassed", "hash"],
-                    " - ⚙️INTERACT WITH SYSTEM:",
-                    ["arch", "update", "update-external-system", "break", "echo", "dir", "delay", "history"],
-                    " - 🌏 INTERNET COMMANDS: ",
-                    ["NOTE: Internet commands may require an Internet connection!", "ip", "hostname", "net-info",
-                     "curl", "ping", "download", "netinfo", "port", "connect"],
-                    " - 🎮 GAMES: ",
-                    [f"guess_the_number"],
-                    " - ⚙️ SETTINGS: ",
-                    ["cmd_help_view", "cmd_ls_view", "settings"],
-                    " - 🖥 UNIX DEV TOOLCHAIN APPS:",
-                    ["python3", "git", "sqlite3"],
-                    " - 🕹 3D VIRTUALISATION MODEL: ",
-                    ["cube", "cube-2", "cube-transparent", "cube-2-transparent", "triangle", "pyramid", "cup_1",
-                     "cup_2"],
-                    " - 🕹 2D VISUALISATION MODEL: ",
-                    ["square", "teapot"],
-                    " - 📍 UNIX COMMANDS: ",
-                    ["uname", "neofetch"],
-                    " - ⭐️ SPECIAL: ",
-                    ["library"],
-                    " - 🔳 SIMULATION: ",
-                    ["ddos", "unix"],
-                    " - 💻 DEVICE COMMANDS: ",
-                    ["battery", "sensors", "devices / dev / dsk / disk"],
-                    " - 🔧 DEVELOPER COMMANDS: ",
-                    ["debug", "log", "exec", "console", "break"],
-                    " - 🔢 MATH: ",
-                    ["abs", "round", "cos", "sin", "tan", "log", "exp", "sqrt", "factorial"],
-                    " - 🔨 Q-J-R INTERPRETERS & COMPILERS:",
-                    ["qjrasm_lite", "qjras", "qjrcc", "qjrld", "qjrmake"],
-                    " - 📦 PACKAGE MANAGER: ",
-                    ["qjrpkg"],
-                    " - 👤 USER CONTROL (some commands are admin-only): ",
-                    ["user", "useradd", "deluser", "userlist", "passwd", "homelist", "changehome"],
-                    " - 🔗 Universal System Link: (will be soon) ",
-                    " - 🚀 GLOBAL Q-J-R ECOSYSTEM",
-                    ["qjrbackup", "qjrsphere"],
-                    " - 🔨APPS: ",
-                    ["📟 console", "🛠️ apps", "⏰ clock", "📊 sysmon", "dashboard"],
-                    "Total commands: one hundred thirty four (134)",
-                    "Any other command will be executed in a system shell"]
+        # commands = [" - ⚙️BASIC INTERACT WITH SYSTEM: ",
+        #             ["help", "exit", "quit", "version", "restart", "return", "# <-- comment (ignores input)"],
+        #             " - ⏰ DATE AND TIME: ",
+        #             ["month", "date", "time", "daypart", "week", "days"],
+        #             " - 📁 WORK WITH FILES:", [
+        #                 "cd", "ls", "pwd", "create", "delete", "read", "write", "echo", "info",
+        #                 "mkdir", "rename", "clear", "miniedit", "base64-encode", "base64-decode", "cesar-encode",
+        #                 "cesar-decode", "copy", "move", "search", "tree", "merge", "count", "replace",
+        #                 "index", "qjrtemp", "tag"],
+        #             "- 🗜️ WORK WITH ZIP-ARCHIVES:", [
+        #                 "zip", "unzip", "readzip", "zipadd"
+        #             ],
+        #             " - 📟 WORK WITH BINARIES:", [
+        #                 "bin", "readbin", "writebin"
+        #             ],
+        #             " - 💻 WORK WITH UTILS AND APPS:",
+        #             ["run", "calc", "scal", "calendar", "cal-config", "randomizer", "encryptor", "dt-format", "cycle",
+        #              "timeclock", "howmanydays", "howmuchtimepassed", "hash"],
+        #             " - ⚙️INTERACT WITH SYSTEM:",
+        #             ["arch", "update", "update-external-system", "break", "echo", "dir", "delay", "history"],
+        #             " - 🌏 INTERNET COMMANDS: ",
+        #             ["NOTE: Internet commands may require an Internet connection!", "ip", "hostname", "net-info",
+        #              "curl", "ping", "download", "netinfo", "port", "connect"],
+        #             " - 🎮 GAMES: ",
+        #             [f"guess_the_number"],
+        #             " - ⚙️ SETTINGS: ",
+        #             ["cmd_help_view", "cmd_ls_view", "settings"],
+        #             " - 🖥 UNIX DEV TOOLCHAIN APPS:",
+        #             ["python3", "git", "sqlite3"],
+        #             " - 🕹 3D VIRTUALISATION MODEL: ",
+        #             ["cube", "cube-2", "cube-transparent", "cube-2-transparent", "triangle", "pyramid", "cup_1",
+        #              "cup_2"],
+        #             " - 🕹 2D VISUALISATION MODEL: ",
+        #             ["square", "teapot"],
+        #             " - 📍 UNIX COMMANDS: ",
+        #             ["uname", "neofetch"],
+        #             " - ⭐️ SPECIAL: ",
+        #             ["library"],
+        #             " - 🔳 SIMULATION: ",
+        #             ["ddos", "unix"],
+        #             " - 💻 DEVICE COMMANDS: ",
+        #             ["battery", "sensors", "devices / dev / dsk / disk"],
+        #             " - 🔧 DEVELOPER COMMANDS: ",
+        #             ["debug", "log", "exec", "console", "break"],
+        #             " - 🔢 MATH: ",
+        #             ["abs", "round", "cos", "sin", "tan", "log", "exp", "sqrt", "factorial"],
+        #             " - 🔨 Q-J-R INTERPRETERS & COMPILERS:",
+        #             ["qjrasm_lite", "qjras", "qjrcc", "qjrld", "qjrmake"],
+        #             " - 📦 PACKAGE MANAGER: ",
+        #             ["qjrpkg"],
+        #             " - 👤 USER CONTROL (some commands are admin-only): ",
+        #             ["user", "useradd", "deluser", "userlist", "passwd", "homelist", "changehome"],
+        #             " - 🔗 Universal System Link: (will be soon) ",
+        #             " - 🚀 GLOBAL Q-J-R ECOSYSTEM",
+        #             ["qjrbackup", "qjrsphere"],
+        #             " - 🔨APPS: ",
+        #             ["📟 console", "🛠️ apps", "⏰ clock", "📊 sysmon", "dashboard"],
+        #             "Total commands: one hundred thirty four (134)",
+        #             "Any other command will be executed in a system shell"]
+        # commands = [[command_db[i]["name"], command_db[i]["commands"]] for i in command_db]
+        commands = [[section["name"], section["commands"]] for section in command_db.values() if isinstance(section, dict)]
+        commands.append(f"Total commands -> {command_db["total_amount"]}")
+        commands.append(command_db["any_other"])
 
     else:
-        commands = [[" - ⚙️BASIC INTERACT WITH SYSTEM -> ",
-                     "help", "exit", "quit", "version", "restart", "return", "#"],
-                    [" - ⏰ DATE AND TIME             -> ",
-                     "month", "date", "time", "daypart", "week", "days"],
-                    [" - 📁 WORK WITH FILES           -> ",
-                     "cd", "ls", "pwd", "create", "delete", "read", "write", "echo", "info",
-                     "mkdir", "rename", "clear", "miniedit", "base64-encode", "base64-decode", "copy",
-                     "move", "search", "tree", "merge", "count", "replace", "index", "qjrtemp", "tag"],
-                    ["- 🗜️ WORK WITH ZIP-ARCHIVES     -> ",
-                     "zip", "unzip", "readzip", "zipadd"],
-                    ["- 📟 WORK WITH BINARIES -> ",
-                     "bin", "readbin", "writebin"],
-                    [" - 💻 WORK WITH UTILS AND APPS  -> ",
-                     "run", "calc", "scal", "calendar", "cal-config", "randomizer", "encryptor", "dt-format", "cycle",
-                     "timeclock", "howmanydays", "howmuchtimepassed"],
-                    [" - ⚙️INTERACT WITH SYSTEM       -> ",
-                     "arch", "update", "update-external-system", "break", "echo", "dir", "delay", "history"],
-                    [" - 🌏 INTERNET COMMANDS         -> ",
-                     "NOTE: Internet command may require an Internet connection!", "ip", "hostname", "net-info",
-                     "curl", "ping", "download", "netinfo", "port", "connect"],
-                    [f" - 🎮 GAMES                     -> ",
-                     f"guess_the_number"],
-                    [" - ⚙️ SETTINGS                  -> ", "cmd_help_view", "cmd_ls_view", "settings"],
-                    [" - 🖥️ UNIX DEV TOOLCHAIN APPS:  -> ", "python3", "git", "sqlite3"],
-                    [" - 🕹️3D VIRTUALISATION MODEL    -> ", "cube", "cube-2", "cube-transparent", "cube-2-transparent",
-                     "triangle", "pyramid", "cup_1", "cup_2"],
-                    [" - 🕹2D VISUALISATION MODEL     -> ", "square", "teapot"],
-                    [" - 📍 UNIX COMMANDS             -> ", "uname", "neofetch"],
-                    [" - ⭐️ SPECIAL                   -> ", "library"],
-                    [" - 🔳 SIMULTION                 -> ", "ddos", "unix"],
-                    [" - 💻 DEVICE COMMANDS           -> ", "battery", "sensors", "devices / dev / dsk / disk"],
-                    [" - 🔧 DEVELOPER COMMANDS        -> ", "debug", "log", "exec", "console", "break"],
-                    [" - 🔢 MATH                      -> ", "abs", "round", "cos", "sin", "tan", "log", "exp", "sqrt",
-                     "factorial"],
-                    [" - 🔨 Q-J-R INTERPRETERS & COMPILERS -> ", "qjrasm", "qjras", "qjrcc", "qjrmake"],
-                    [" - 📦 PACKAGE MANAGER           -> ", "qjrpkg"],
-                    [" - 👤 USER CONTROL (admin-only) -> ", "user", "useradd", "deluser", "userlist", "passwd", "homelist", "changehome"],
-                    [" - 🔗 Universal System Link     -> ", "(will be soon)"],
-                    [" - 🚀 GLOBAL Q-J-R ECOSYSTEM    -> ", "qjrbackup", "qjrsphere"],
-                    [" - 🔨APPS                       -> ", "📟 console", "🛠️ apps", "⏰ clock", "📊 sysmon", "dashboard"],
-                    "Total commands: one hundred thirty four (134)",
-                    "Any other command will be executed in a system shell"]
-
+        # commands = [[" - ⚙️BASIC INTERACT WITH SYSTEM -> ",
+        #              "help", "exit", "quit", "version", "restart", "return", "#"],
+        #             [" - ⏰ DATE AND TIME             -> ",
+        #              "month", "date", "time", "daypart", "week", "days"],
+        #             [" - 📁 WORK WITH FILES           -> ",
+        #              "cd", "ls", "pwd", "create", "delete", "read", "write", "echo", "info",
+        #              "mkdir", "rename", "clear", "miniedit", "base64-encode", "base64-decode", "copy",
+        #              "move", "search", "tree", "merge", "count", "replace", "index", "qjrtemp", "tag"],
+        #             ["- 🗜️ WORK WITH ZIP-ARCHIVES     -> ",
+        #              "zip", "unzip", "readzip", "zipadd"],
+        #             ["- 📟 WORK WITH BINARIES -> ",
+        #              "bin", "readbin", "writebin"],
+        #             [" - 💻 WORK WITH UTILS AND APPS  -> ",
+        #              "run", "calc", "scal", "calendar", "cal-config", "randomizer", "encryptor", "dt-format", "cycle",
+        #              "timeclock", "howmanydays", "howmuchtimepassed"],
+        #             [" - ⚙️INTERACT WITH SYSTEM       -> ",
+        #              "arch", "update", "update-external-system", "break", "echo", "dir", "delay", "history"],
+        #             [" - 🌏 INTERNET COMMANDS         -> ",
+        #              "NOTE: Internet command may require an Internet connection!", "ip", "hostname", "net-info",
+        #              "curl", "ping", "download", "netinfo", "port", "connect"],
+        #             [f" - 🎮 GAMES                     -> ",
+        #              f"guess_the_number"],
+        #             [" - ⚙️ SETTINGS                  -> ", "cmd_help_view", "cmd_ls_view", "settings"],
+        #             [" - 🖥️ UNIX DEV TOOLCHAIN APPS:  -> ", "python3", "git", "sqlite3"],
+        #             [" - 🕹️3D VIRTUALISATION MODEL    -> ", "cube", "cube-2", "cube-transparent", "cube-2-transparent",
+        #              "triangle", "pyramid", "cup_1", "cup_2"],
+        #             [" - 🕹2D VISUALISATION MODEL     -> ", "square", "teapot"],
+        #             [" - 📍 UNIX COMMANDS             -> ", "uname", "neofetch"],
+        #             [" - ⭐️ SPECIAL                   -> ", "library"],
+        #             [" - 🔳 SIMULTION                 -> ", "ddos", "unix"],
+        #             [" - 💻 DEVICE COMMANDS           -> ", "battery", "sensors", "devices / dev / dsk / disk"],
+        #             [" - 🔧 DEVELOPER COMMANDS        -> ", "debug", "log", "exec", "console", "break"],
+        #             [" - 🔢 MATH                      -> ", "abs", "round", "cos", "sin", "tan", "log", "exp", "sqrt",
+        #              "factorial"],
+        #             [" - 🔨 Q-J-R INTERPRETERS & COMPILERS -> ", "qjrasm", "qjras", "qjrcc", "qjrmake"],
+        #             [" - 📦 PACKAGE MANAGER           -> ", "qjrpkg"],
+        #             [" - 👤 USER CONTROL (admin-only) -> ", "user", "useradd", "deluser", "userlist", "passwd", "homelist", "changehome"],
+        #             [" - 🔗 Universal System Link     -> ", "(will be soon)"],
+        #             [" - 🚀 GLOBAL Q-J-R ECOSYSTEM    -> ", "qjrbackup", "qjrsphere"],
+        #             [" - 🔨APPS                       -> ", "📟 console", "🛠️ apps", "⏰ clock", "📊 sysmon", "dashboard"],
+        #             "Total commands: one hundred thirty four (134)",
+        #             "Any other command will be executed in a system shell"]
+        # commands = [[command_db[i]["name"], command_db[i]["commands"]] for i in command_db]
+        commands = [[section["name"], *section["commands"]] for section in command_db.values() if isinstance(section, dict)]
+        commands.append(f"Total commands -> {command_db["total_amount"]}")
+        commands.append(command_db["any_other"])
 
 def pn():
     print()
@@ -293,10 +413,10 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 """
 
 # config
-qjr_ver = "6.11.1"
-ver = f"Q-J-R {qjr_ver} | Version code: 6.11.1-release"
-version = f"Q-J-R System {qjr_ver} - Released: 2026-11-28 | Copyright (c) 2019-2026 Q-J-R System Development - QJR TRUST 1.0 License"
-apps = ["🛠️ apps", "📟 console", "⏰ clock", "📊 sysmon"]
+qjr_ver = "6.12.0"
+ver = f"Q-J-R {qjr_ver} | Version code: 6.12.0-release"
+version = f"Q-J-R System {qjr_ver} - Released: 2026-12-31 | Copyright (c) 2019-2026 Q-J-R System Development - QJR TRUST 1.0 License"
+apps = ["🛠️  apps", "📟 console", "⏰ clock", "📈 sysmon", "📊 dashboard"]
 arch_lower = platform.machine().lower()
 
 VER_MONTH = "v1.0.1"
@@ -310,7 +430,7 @@ VER_CALENDAR = "v1.0"
 with open(os.path.join("db", "version", "sys_edit_ver.qjr"), "r") as f: ver_system_editor = f.read()
 
 VER_GTN = "v1.5"
-VER_CHVF = "v1.1"
+VER_CHVF = "v1.2"
 VER_CLVF = "v1.0"
 VER_BIN = "v1.5.2"
 VER_PORT = "v2.0.2"
@@ -843,7 +963,7 @@ hostname                       -- see your hostname
                     print(f"\033[31mError deleting file: {e}\033[0m")
 
         elif conhost == "echo":
-            message_to_echo = input("Message to echo: ")
+            message_to_echo = input("Message to echo ->  ")
             print(message_to_echo)
 
         # -------------------- REVERSED APP -------------
@@ -1091,11 +1211,11 @@ hostname                       -- see your hostname
         # --------------- SETTINGS ----------
 
         elif conhost == "cmd_help_view":
-            print(f"\033[94m > Running cmd_help_view_file.py - {VER_CHVF}")
-            cmd_help_view_file()
+            print(f"\033[94m > Running cmd_help_view_file.py - {VER_CHVF}\033[0m")
+            cmd_help_view_file(globals.home)
 
         elif conhost == "cmd_ls_view":
-            print(f"\033[94m > Running cmd_ls_view_file.py - {VER_CLVF}")
+            print(f"\033[94m > Running cmd_ls_view_file.py - {VER_CLVF}\033[0m")
             cmd_list_view_file()
 
         elif conhost == "settings":
