@@ -34,11 +34,11 @@ Official Q-J-R Free Software repository
 
 **7.0.0**  - January, 2027   
 **7.1.0**  - January, 2027   
-**7.2.0**  - February, 2027
-**7.3.0**  - March, 2027
-**7.4.0**  - April, 2027
-**7.5.0**  - May, 2027
-**7.6.0**  - June, 2027
+**7.2.0**  - February, 2027   
+**7.3.0**  - March, 2027   
+**7.4.0**  - April, 2027   
+**7.5.0**  - May, 2027   
+**7.6.0**  - June, 2027   
 
 ----------------------------------------------------------------------------
 | Latest | Stable | Last supported | Modified and remastered |
