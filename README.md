@@ -30,14 +30,15 @@ Official Q-J-R Free Software repository
 - ⚙️ Add own user configuration system
 - 🔐 Add file locking feature
 
-#### Releases:
-  
-6.12.0 - December, 2026   
-6.13.0 - December, 2026  
+#### Future Releases Plan:
 
-7.0.0  - January, 2027   
-7.1.0  - January, 2027   
-7.2.0  - February, 2027
+**7.0.0**  - January, 2027   
+**7.1.0**  - January, 2027   
+**7.2.0**  - February, 2027
+**7.3.0**  - March, 2027
+**7.4.0**  - April, 2027
+**7.5.0**  - May, 2027
+**7.6.0**  - June, 2027
 
 ----------------------------------------------------------------------------
 | Latest | Stable | Last supported | Modified and remastered |
